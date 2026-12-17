@@ -1,12 +1,12 @@
-﻿const assert = require('node:assert/strict');
+const assert = require('node:assert/strict');
 const Cola = require('../src/Cola');
 
 const turnos = [
-  { mascota: 'Lola', tutor: 'Ana', horaLlegada: '09:00', motivo: 'Vacunación' },
-  { mascota: 'Toby', tutor: 'Luis', horaLlegada: '09:05', motivo: 'Cojera' },
-  { mascota: 'Mía', tutor: 'Sara', horaLlegada: '09:10', motivo: 'Control' },
-  { mascota: 'Max', tutor: 'Juan', horaLlegada: '09:15', motivo: 'Consulta' },
-  { mascota: 'Nina', tutor: 'Eva', horaLlegada: '09:20', motivo: 'Vacunación' },
+  { mascota: 'Lola', tutor: null, horaLlegada: '09:00', motivo: 'Vacunación' },
+  { mascota: 'Toby', tutor: null, horaLlegada: '09:05', motivo: 'Cojera' },
+  { mascota: 'Mía', tutor: null, horaLlegada: '09:10', motivo: 'Control' },
+  { mascota: 'Max', tutor: null, horaLlegada: '09:15', motivo: 'Consulta' },
+  { mascota: 'Nina', tutor: null, horaLlegada: '09:20', motivo: 'Vacunación' },
 ];
 
 const cola = new Cola();

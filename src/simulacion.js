@@ -1,4 +1,4 @@
-﻿const assert = require('node:assert/strict');
+const assert = require('node:assert/strict');
 const Editor = require('./Editor');
 const Recepcion = require('./Recepcion');
 
@@ -15,7 +15,7 @@ const llegadas = [
   const [hora, minuto] = turno.horaLlegada.split(':').map(Number);
   return {
     ...turno,
-    tutor: 'No especificado',
+    tutor: null,
     minutosDesdeLasOcho: (hora - 8) * 60 + minuto,
   };
 });
