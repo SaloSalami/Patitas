@@ -111,3 +111,17 @@ En una lista simplemente enlazada, para eliminar la cola hay que recorrer desde 
 - `buscar(condicion)`: **O(n)** tiempo en el peor caso y **O(1)** espacio; puede detenerse en la primera coincidencia.
 - `insertarDespuesDe(condicion, dato)`: **O(n)** tiempo para buscar el nodo; insertar una vez encontrado cuesta **O(1)**. Espacio adicional **O(1)**.
 - `eliminar(condicion)`: **O(n)** tiempo en el peor caso para hallar el nodo y su anterior; espacio adicional **O(1)**.
+
+## Comparación: lista enlazada y arreglo
+
+Sea **n** la cantidad de atenciones. Para acceder por posición, `k` es el índice solicitado (desde cero). En esta lista simplemente enlazada, `cabeza` y `cola` son referencias directas.
+
+| Operación | Lista enlazada | Arreglo |
+| --- | --- | --- |
+| Agregar al final | O(1), actualiza `cola` | O(1) amortizado con `push` |
+| Agregar al inicio | O(1), mueve `cabeza` | O(n), desplaza los elementos existentes |
+| Acceder a la atención número k | O(n), recorre desde `cabeza` hasta k | O(1), acceso directo por índice |
+| Buscar por condición | O(n), revisa nodos hasta hallar coincidencia | O(n), revisa elementos hasta hallar coincidencia |
+| Eliminar la primera | O(1), mueve `cabeza` al siguiente nodo | O(n), `shift` desplaza los elementos restantes |
+
+El costo de insertar/eliminar por índice puede variar si ya se tiene una referencia al nodo: localizarlo en la lista cuesta O(n), y reconectar enlaces después de localizarlo cuesta O(1). La tabla compara las operaciones generales solicitadas, incluyendo localizar por posición o condición cuando corresponde.
