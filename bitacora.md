@@ -236,3 +236,41 @@ La simulación registra cada atención al terminar en el historial correcto medi
 | `Editor` | Dos pilas LIFO y listas secuenciales | Agrega o elimina atenciones y permite revertir/reaplicar | Agregar/deshacer una adición: O(1); eliminar/deshacer una eliminación por posición: O(n) |
 
 El costo O(n) de ciertas acciones de `Editor` proviene de localizar o restaurar una posición en la lista enlazada; las operaciones de sus pilas siguen siendo O(1).
+
+## Catálogo recursivo: diseño antes de programar
+
+### `contarServicios(categoria)`
+
+- **Caso base implícito:** si no hay subcategorías, el `for...of` no ejecuta llamadas recursivas y se devuelve la cantidad de servicios de la categoría actual.
+- **Reducción:** llamar a `contarServicios` para cada subcategoría.
+- **Combinación:** sumar los servicios locales y los conteos devueltos por las subcategorías.
+
+### `listarCatalogo(categoria, nivel)`
+
+- **Caso base implícito:** sin subcategorías no hay llamadas adicionales; la función termina después de imprimir la categoría y sus servicios.
+- **Reducción:** llamar a la función para cada subcategoría con `nivel + 1`.
+- **Combinación:** imprimir categoría y servicios con `' '.repeat(...)` según el nivel; las llamadas imprimen debajo las ramas hijas.
+
+### `profundidad(categoria)`
+
+- **Caso base implícito:** sin subcategorías, el máximo de profundidad hija empieza en cero y la función devuelve `1` por la categoría actual.
+- **Reducción:** calcular recursivamente la profundidad de cada subcategoría.
+- **Combinación:** devolver `1 +` la mayor profundidad hija.
+
+Las tres funciones usan `for...of` sobre las subcategorías; ninguna depende de una cantidad fija de niveles.
+
+## Traza manual de `contarServicios(Cirugías)`
+
+```text
+contarServicios(Cirugías)
+├─ servicios locales: 0
+├─ contarServicios(Esterilización)
+│  ├─ servicios locales: 2 (Gata, Perra)
+│  ├─ sin subcategorías → devuelve 2
+├─ contarServicios(Limpieza dental)
+│  ├─ servicios locales: 1 (Con anestesia)
+│  ├─ sin subcategorías → devuelve 1
+└─ combinar: 0 + 2 + 1 → devuelve 3
+```
+
+El catálogo original tiene **9 servicios** y **3 niveles** de categorías. Al agregar Oftalmología debajo de Especializada, con un servicio, el catálogo queda con **10 servicios** y **4 niveles**. Las mismas funciones producen ambos resultados sin cambios.
