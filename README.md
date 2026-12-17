@@ -1,16 +1,18 @@
 ﻿# Patitas Motor v0.1
 
-Motor de historiales clínicos para registrar atenciones veterinarias y generar reportes por mascota. Los historiales conservan el orden de registro y permiten buscar, insertar y eliminar atenciones.
+Motor de historiales clínicos para registrar atenciones veterinarias y generar reportes por mascota. Los historiales conservan el orden de registro y permiten buscar, insertar, eliminar y revertir cambios.
 
 ## Estructuras incluidas
 
 - `Nodo`: guarda un dato y la referencia al nodo siguiente.
-- `ListaEnlazada`: lista simple con cabeza y cola, inserción al inicio/final, búsqueda, inserción después de un nodo, eliminación y recorrido.
+- `ListaEnlazada`: lista simple con cabeza y cola, inserción al inicio/final, búsqueda, inserción y eliminación por condición o posición, y recorrido.
 - `Cola`: turnos FIFO con referencias a frente y final.
-- `Recepcion`: prioriza urgencias y mantiene dos colas FIFO, una por tipo de atención.
+- `Pila`: estructura LIFO enlazada con nodos.
 - `RegistroClinico`: usa un `Map` para asociar el nombre de cada mascota con su `ListaEnlazada` de atenciones.
-- `src/reporte.js`: carga los datos de Lola, Toby y Mía y reporta sus historiales, cantidad de atenciones, última vacunación y costo total.
-- `src/simulacion.js`: simula la recepción con prioridad durante una mañana de atención.
+- `Editor`: envuelve el registro y usa pilas de deshacer y rehacer para revertir acciones.
+- `Recepcion`: prioriza urgencias con dos colas FIFO.
+- `src/reporte.js`: reporta los historiales de Lola, Toby y Mía.
+- `src/simulacion.js`: simula la recepción prioritaria de una mañana.
 
 ## Requisitos
 
@@ -26,6 +28,7 @@ node src/simulacion.js
 node pruebas/nodos.js
 node pruebas/lista.js
 node pruebas/cola.js
+node pruebas/editor.js
 ```
 
-El reporte clínico muestra totales de $275.000 para Lola, $265.000 para Toby y $280.000 para Mía. La simulación muestra el orden de atención y el tiempo de espera de cada mascota.
+`pruebas/editor.js` verifica la secuencia de agregar, eliminar, deshacer y rehacer, incluidas las pilas vacías y la regla que borra la pila de rehacer al registrar una acción nueva.

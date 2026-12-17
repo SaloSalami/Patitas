@@ -197,3 +197,26 @@ Orden manual de atención: **Toby, Luna, Kira, Rocky, Max, Simón, Nala**.
 Promedio de espera de urgencias: (10 + 15 + 0) / 3 = **8,33 min**. Promedio de espera de generales: (0 + 75 + 80 + 80) / 4 = **58,75 min**.
 
 La simulación del programa coincide con este cálculo manual: mismo orden, mismas horas de inicio y mismos promedios. No se detectó discrepancia, así que no fue necesaria una corrección.
+
+## Pila y edición con deshacer/rehacer
+
+La pila reutiliza `Nodo`: el tope apunta al nodo más reciente, `apilar` enlaza un nodo antes del tope y `desapilar` mueve el tope al siguiente. Así ambas operaciones son O(1), sin redimensionar un arreglo.
+
+### Traza manual de la secuencia
+
+Las pilas se muestran de **tope a base**. La pila de deshacer guarda la acción más reciente arriba; la de rehacer guarda arriba la última acción deshecha. Cada elemento indica la acción original.
+
+| Paso | Acción | Historial de Lola | Pila deshacer (tope → base) | Pila rehacer (tope → base) |
+| ---: | --- | --- | --- | --- |
+| 1 | Agregar A | A | Agregar A | vacía |
+| 2 | Agregar B | A, B | Agregar B; Agregar A | vacía |
+| 3 | Eliminar A | B | Eliminar A; Agregar B; Agregar A | vacía |
+| 4 | Deshacer | A, B | Agregar B; Agregar A | Eliminar A |
+| 5 | Deshacer | A | Agregar A | Agregar B; Eliminar A |
+| 6 | Rehacer | A, B | Agregar B; Agregar A | Eliminar A |
+| 7 | Agregar C | A, B, C | Agregar C; Agregar B; Agregar A | vacía |
+| 8 | Rehacer | A, B, C | Agregar C; Agregar B; Agregar A | vacía |
+
+En el paso 7, la nueva acción **Agregar C** vacía la pila de rehacer. Por eso el paso 8 no cambia el historial. Las acciones de eliminación guardan el índice donde estaba el dato; deshacer lo vuelve a insertar en esa posición para conservar el orden incluso si la atención estaba en medio.
+
+Las operaciones `apilar`, `desapilar`, `verTope`, `estaVacia` y `tamanio` de `Pila` son O(1), porque solo consultan o actualizan el nodo del tope y el contador. Las operaciones auxiliares `insertarEn` y `eliminarEn` de `ListaEnlazada` son O(n), ya que recorren hasta el índice guardado por el editor; permiten restaurar exactamente la posición de una atención al deshacer o rehacer una eliminación.

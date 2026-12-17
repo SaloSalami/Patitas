@@ -72,6 +72,65 @@ class ListaEnlazada {
     return true;
   }
 
+  // O(n): inserta en una posición y conserva las referencias de cabeza y cola.
+  insertarEn(indice, dato) {
+    if (!Number.isInteger(indice) || indice < 0 || indice > this.tamanio) {
+      throw new RangeError('El índice debe estar entre 0 y tamanio, inclusive.');
+    }
+
+    if (indice === 0) {
+      this.agregarAlInicio(dato);
+      return;
+    }
+    if (indice === this.tamanio) {
+      this.agregarAlFinal(dato);
+      return;
+    }
+
+    let anterior = this.cabeza;
+    for (let posicion = 1; posicion < indice; posicion += 1) {
+      anterior = anterior.siguiente;
+    }
+
+    const nuevo = new Nodo(dato);
+    nuevo.siguiente = anterior.siguiente;
+    anterior.siguiente = nuevo;
+    this.tamanio += 1;
+  }
+
+  // O(n): localiza por índice y reconecta el nodo anterior con el siguiente.
+  eliminarEn(indice) {
+    if (!Number.isInteger(indice) || indice < 0 || indice >= this.tamanio) {
+      return null;
+    }
+
+    let anterior = null;
+    let actual = this.cabeza;
+    for (let posicion = 0; posicion < indice; posicion += 1) {
+      anterior = actual;
+      actual = actual.siguiente;
+    }
+
+    if (anterior === null) {
+      this.cabeza = actual.siguiente;
+    } else {
+      anterior.siguiente = actual.siguiente;
+    }
+
+    if (actual === this.cola) {
+      this.cola = anterior;
+    }
+
+    this.tamanio -= 1;
+    if (this.tamanio === 0) {
+      this.cabeza = null;
+      this.cola = null;
+    }
+
+    actual.siguiente = null;
+    return actual.dato;
+  }
+
   // O(n) en el peor caso; lleva nodo anterior para reconectar la cadena.
   eliminar(condicion) {
     let anterior = null;
