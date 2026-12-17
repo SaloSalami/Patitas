@@ -1,4 +1,4 @@
-﻿const Nodo = require('../src/Nodo');
+﻿const Nodo = require('../src/estructuras/Nodo');
 
 // Atenciones clínicas de Lola, gata de 4 años.
 const vacunacion = new Nodo({

@@ -1,4 +1,4 @@
-﻿const Cola = require('./Cola');
+﻿const Cola = require('../estructuras/Cola');
 
 class Recepcion {
   constructor() {
@@ -21,7 +21,6 @@ class Recepcion {
     if (!this.generales.estaVacia()) {
       return this.generales.desencolar();
     }
-    console.log('Sala vacía: no hay turnos pendientes.');
     return null;
   }
 }

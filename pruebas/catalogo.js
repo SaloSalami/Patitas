@@ -5,7 +5,7 @@ const {
   rutaDeServicio,
   precioPaquete,
   serviciosEnRango,
-} = require('../src/catalogo');
+} = require('../src/dominio/catalogo');
 
 const consultas = catalogo.subcategorias[0];
 const cirugias = catalogo.subcategorias[1];

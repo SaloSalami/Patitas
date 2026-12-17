@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const Cola = require('../src/Cola');
+const Cola = require('../src/estructuras/Cola');
 
 const turnos = [
   { mascota: 'Lola', tutor: null, horaLlegada: '09:00', motivo: 'Vacunación' },

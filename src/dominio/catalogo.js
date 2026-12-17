@@ -103,22 +103,26 @@ function buscarServicio(categoria, nombre) {
   return null;
 }
 
-function buscarRuta(categoria, nombre, rutaAnterior) {
-  const rutaActual = [...rutaAnterior, categoria.nombre];
+function buscarRuta(categoria, nombre, rutaActual) {
+  rutaActual.push(categoria.nombre);
 
   for (const servicio of categoria.servicios) {
     if (servicio.nombre === nombre) {
-      return [...rutaActual, servicio.nombre];
+      const ruta = [...rutaActual, servicio.nombre];
+      rutaActual.pop();
+      return ruta;
     }
   }
 
   for (const subcategoria of categoria.subcategorias) {
     const ruta = buscarRuta(subcategoria, nombre, rutaActual);
     if (ruta !== null) {
+      rutaActual.pop();
       return ruta;
     }
   }
 
+  rutaActual.pop();
   return null;
 }
 
@@ -142,17 +146,20 @@ function precioPaquete(categoria) {
   return subtotal * 0.9;
 }
 
-function serviciosEnRango(categoria, min, max) {
-  const encontrados = [];
+function serviciosEnRangoRecursivo(categoria, min, max, encontrados) {
   for (const servicio of categoria.servicios) {
     if (servicio.precio >= min && servicio.precio <= max) {
       encontrados.push(servicio);
     }
   }
   for (const subcategoria of categoria.subcategorias) {
-    encontrados.push(...serviciosEnRango(subcategoria, min, max));
+    serviciosEnRangoRecursivo(subcategoria, min, max, encontrados);
   }
   return encontrados;
+}
+
+function serviciosEnRango(categoria, min, max) {
+  return serviciosEnRangoRecursivo(categoria, min, max, []);
 }
 
 if (require.main === module) {

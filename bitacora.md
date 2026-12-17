@@ -323,3 +323,22 @@ Al contar recursivamente 100.000 nodos, Node.js produjo `RangeError: Maximum cal
 | Imprimir al revés | O(n) / O(n) con arreglo o pila auxiliar | O(n) / O(n) en la pila de llamadas | Iterativa para historiales largos; la versión recursiva queda como ejercicio para listas pequeñas |
 
 La recursión expresa con claridad la estructura de nodos y facilita imprimir en orden inverso, pero usa O(n) de pila y puede desbordarse. Para historiales de longitud no acotada, el motor usa el contador o recorridos iterativos.
+
+## Cierre: los 12 MiniRetos
+
+| # | Construcción | Estructura elegida y motivo |
+| ---: | --- | --- |
+| 1 | Nodo y enlaces manuales | `Nodo`: representa una atención y su referencia siguiente. |
+| 2 | Inserción al inicio/final | `ListaEnlazada` con cabeza y cola: agrega en O(1). |
+| 3 | Buscar, insertar y eliminar | Lista enlazada: reconecta referencias sin desplazar otros nodos. |
+| 4 | Historial por paciente y reporte | `Map` + listas: acceso promedio O(1) al historial de cada mascota. |
+| 5 | Turnos de recepción | `Cola` FIFO: conserva orden de llegada y desencola en O(1). |
+| 6 | Prioridad de urgencias | Dos colas FIFO: urgencias primero y orden de llegada dentro de cada tipo. |
+| 7 | Corrección de acciones | Dos pilas LIFO: deshacer y rehacer la acción más reciente. |
+| 8 | Simulación integrada | Cola + editor + listas: conecta llegada, atención y registro clínico. |
+| 9 | Catálogo anidado | Recursión: procesa cualquier cantidad de niveles sin profundidad fija. |
+| 10 | Rutas, paquetes y rangos | Recursión con retorno temprano y suma auxiliar: encuentra servicios y combina ramas. |
+| 11 | Operaciones recursivas en listas | Recursión sobre `siguiente`: muestra el costo O(n) de la pila de llamadas. |
+| 12 | Demostración y lanzamiento v1.0 | Módulos separados y pruebas integrales: facilita ejecutar y continuar el motor. |
+
+La demostración final reúne catálogo, prioridad, deshacer/rehacer, historiales y búsqueda. La bitácora conserva además los diagramas, mediciones, trazas y límites observados durante los retos.
