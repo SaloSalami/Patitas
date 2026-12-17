@@ -86,6 +86,75 @@ function profundidad(categoria) {
   return 1 + profundidadMaximaHija;
 }
 
+function buscarServicio(categoria, nombre) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre === nombre) {
+      return servicio;
+    }
+  }
+
+  for (const subcategoria of categoria.subcategorias) {
+    const encontrado = buscarServicio(subcategoria, nombre);
+    if (encontrado !== null) {
+      return encontrado;
+    }
+  }
+
+  return null;
+}
+
+function buscarRuta(categoria, nombre, rutaAnterior) {
+  const rutaActual = [...rutaAnterior, categoria.nombre];
+
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre === nombre) {
+      return [...rutaActual, servicio.nombre];
+    }
+  }
+
+  for (const subcategoria of categoria.subcategorias) {
+    const ruta = buscarRuta(subcategoria, nombre, rutaActual);
+    if (ruta !== null) {
+      return ruta;
+    }
+  }
+
+  return null;
+}
+
+function rutaDeServicio(categoria, nombre) {
+  return buscarRuta(categoria, nombre, []);
+}
+
+function sumarServicios(categoria) {
+  let total = 0;
+  for (const servicio of categoria.servicios) {
+    total += servicio.precio;
+  }
+  for (const subcategoria of categoria.subcategorias) {
+    total += sumarServicios(subcategoria);
+  }
+  return total;
+}
+
+function precioPaquete(categoria) {
+  const subtotal = sumarServicios(categoria);
+  return subtotal * 0.9;
+}
+
+function serviciosEnRango(categoria, min, max) {
+  const encontrados = [];
+  for (const servicio of categoria.servicios) {
+    if (servicio.precio >= min && servicio.precio <= max) {
+      encontrados.push(servicio);
+    }
+  }
+  for (const subcategoria of categoria.subcategorias) {
+    encontrados.push(...serviciosEnRango(subcategoria, min, max));
+  }
+  return encontrados;
+}
+
 if (require.main === module) {
   console.log('Catálogo original:');
   listarCatalogo(catalogo);
@@ -94,6 +163,10 @@ if (require.main === module) {
   assert.equal(contarServicios(catalogo), 9);
   assert.equal(profundidad(catalogo), 3);
   assert.equal(contarServicios(catalogo.subcategorias[1]), 3);
+
+  const cirugias = catalogo.subcategorias[1];
+  console.log(`Paquete de Cirugías: $${precioPaquete(cirugias).toLocaleString('es-CO')}`);
+  console.log(`Ruta de Gata: ${rutaDeServicio(catalogo, 'Gata').join(' › ')}`);
 
   const categoriaEspecializada = catalogo.subcategorias[0].subcategorias[0];
   categoriaEspecializada.subcategorias.push({
@@ -108,7 +181,17 @@ if (require.main === module) {
   console.log(`Profundidad: ${profundidad(catalogo)} niveles`);
   assert.equal(contarServicios(catalogo), 10);
   assert.equal(profundidad(catalogo), 4);
-  console.log('✓ los conteos y la profundidad se actualizaron con la nueva subcategoría');
+  assert.ok(buscarServicio(catalogo, 'Consulta oftalmológica'));
+  console.log('✓ el catálogo actualizado se recorre con las mismas funciones');
 }
 
-module.exports = { catalogo, contarServicios, listarCatalogo, profundidad };
+module.exports = {
+  catalogo,
+  contarServicios,
+  listarCatalogo,
+  profundidad,
+  buscarServicio,
+  rutaDeServicio,
+  precioPaquete,
+  serviciosEnRango,
+};

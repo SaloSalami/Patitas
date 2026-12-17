@@ -274,3 +274,35 @@ contarServicios(Cirugías)
 ```
 
 El catálogo original tiene **9 servicios** y **3 niveles** de categorías. Al agregar Oftalmología debajo de Especializada, con un servicio, el catálogo queda con **10 servicios** y **4 niveles**. Las mismas funciones producen ambos resultados sin cambios.
+
+## Nuevas funciones recursivas del catálogo
+
+### `buscarServicio(categoria, nombre)`
+
+- **Caso base:** devuelve el servicio local si coincide; si se agotan los servicios y subcategorías, devuelve `null`.
+- **Reducción:** después de revisar servicios locales, busca recursivamente en cada subcategoría.
+- **Combinación:** devuelve de inmediato el primer resultado distinto de `null`; no visita ramas posteriores cuando ya encontró el servicio.
+
+### `rutaDeServicio(categoria, nombre)`
+
+- **Caso base:** devuelve la ruta al hallar el servicio; si ninguna rama lo contiene, devuelve `null`.
+- **Reducción:** busca recursivamente en cada subcategoría y pasa el prefijo de ruta acumulado.
+- **Combinación:** ante una coincidencia, concatena los nombres de las categorías y el nombre del servicio en un arreglo.
+
+### `precioPaquete(categoria)` y su suma auxiliar
+
+- **Caso base de la suma:** una categoría sin servicios ni subcategorías suma cero.
+- **Reducción:** la suma auxiliar recorre recursivamente cada subcategoría.
+- **Combinación:** suma servicios locales y subtotales hijos; la función pública aplica el 10 % una sola vez al total.
+
+### `serviciosEnRango(categoria, min, max)`
+
+- **Caso base:** categoría sin servicios ni subcategorías devuelve un arreglo vacío.
+- **Reducción:** busca recursivamente en cada subcategoría.
+- **Combinación:** reúne los servicios locales dentro del rango inclusivo con los arreglos devueltos por las ramas.
+
+## Error común: descontar en cada llamada
+
+En **Cirugías**, Esterilización suma $630.000 y Limpieza dental suma $150.000; el total antes del descuento es $780.000. El descuento correcto se aplica una sola vez: $780.000 × 0,9 = **$702.000**.
+
+Si cada llamada recursiva aplica el 10 %, Esterilización devuelve $630.000 × 0,9 = $567.000 y Limpieza dental devuelve $150.000 × 0,9 = $135.000. La categoría Cirugías vuelve a descontar esos subtotales: ($567.000 + $135.000) × 0,9 = **$631.800**, que es incorrecto porque las ramas ya tenían descuento. Por eso la suma recursiva debe ser independiente de la aplicación final del descuento.
