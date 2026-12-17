@@ -220,3 +220,19 @@ Las pilas se muestran de **tope a base**. La pila de deshacer guarda la acción 
 En el paso 7, la nueva acción **Agregar C** vacía la pila de rehacer. Por eso el paso 8 no cambia el historial. Las acciones de eliminación guardan el índice donde estaba el dato; deshacer lo vuelve a insertar en esa posición para conservar el orden incluso si la atención estaba en medio.
 
 Las operaciones `apilar`, `desapilar`, `verTope`, `estaVacia` y `tamanio` de `Pila` son O(1), porque solo consultan o actualizan el nodo del tope y el contador. Las operaciones auxiliares `insertarEn` y `eliminarEn` de `ListaEnlazada` son O(n), ya que recorren hasta el índice guardado por el editor; permiten restaurar exactamente la posición de una atención al deshacer o rehacer una eliminación.
+
+## Integración del motor v0.2
+
+La simulación registra cada atención al terminar en el historial correcto mediante `Editor`. También simula la atención de Toby registrada por error bajo Max: la acción se deshace, se verifica que el historial equivocado queda vacío y luego se registra bajo Toby. La corrida termina con siete atenciones en siete historiales correctos y muestra el mensaje de sala vacía cuando ya no quedan turnos.
+
+| Estructura | Principio | Uso en Patitas | Complejidad de operaciones principales |
+| --- | --- | --- | --- |
+| `Nodo` | Secuencial | Guarda un dato y una referencia al siguiente nodo | Leer o cambiar `dato`/`siguiente`: O(1) |
+| `ListaEnlazada` | Secuencial | Guarda las atenciones de cada mascota en orden | Agregar inicio/final: O(1); recorrer/buscar/eliminar por condición o índice: O(n) |
+| `Cola` | FIFO | Mantiene turnos en orden de llegada | Encolar/desencolar/ver frente: O(1) |
+| `Pila` | LIFO | Guarda acciones para deshacer y rehacer | Apilar/desapilar/ver tope/vaciar: O(1) |
+| `RegistroClinico` | Índice por mascota (`Map`) y lista secuencial | Encuentra el historial y agrega atenciones | Buscar mascota en `Map`: O(1) promedio; agregar al historial: O(1) |
+| `Recepcion` | Dos colas FIFO con prioridad | Registra urgencias y generales, llama primero a urgencias | Registrar llegada/llamar siguiente: O(1) |
+| `Editor` | Dos pilas LIFO y listas secuenciales | Agrega o elimina atenciones y permite revertir/reaplicar | Agregar/deshacer una adición: O(1); eliminar/deshacer una eliminación por posición: O(n) |
+
+El costo O(n) de ciertas acciones de `Editor` proviene de localizar o restaurar una posición en la lista enlazada; las operaciones de sus pilas siguen siendo O(1).

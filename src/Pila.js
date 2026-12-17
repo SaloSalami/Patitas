@@ -36,6 +36,11 @@ class Pila {
   tamanio() {
     return this._tamanio;
   }
+
+  vaciar() {
+    this._tope = null;
+    this._tamanio = 0;
+  }
 }
 
 module.exports = Pila;

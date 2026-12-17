@@ -13,7 +13,7 @@ class Editor {
     const indice = historial === null ? 0 : historial.obtenerTamanio();
 
     this.registro.registrarAtencion(mascota, atencion);
-    this._vaciarPila(this.pilaRehacer);
+    this.pilaRehacer.vaciar();
     this.pilaDeshacer.apilar({
       tipo: 'agregar',
       mascota,
@@ -41,7 +41,7 @@ class Editor {
     }
 
     const atencion = historial.eliminarEn(indice);
-    this._vaciarPila(this.pilaRehacer);
+    this.pilaRehacer.vaciar();
     this.pilaDeshacer.apilar({
       tipo: 'eliminar',
       mascota,
@@ -87,12 +87,6 @@ class Editor {
 
     this.pilaDeshacer.apilar(accion);
     return true;
-  }
-
-  _vaciarPila(pila) {
-    while (!pila.estaVacia()) {
-      pila.desapilar();
-    }
   }
 }
 
