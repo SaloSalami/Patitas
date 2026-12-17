@@ -88,3 +88,97 @@ for (const [descripcion, ejecutar] of casos) {
   ejecutar();
   console.log(`✓ ${descripcion}`);
 }
+
+function casoEliminarListaVacia() {
+  const lista = new ListaEnlazada();
+  verificar(lista, [], 'eliminar vacía antes');
+  assert.equal(lista.eliminar((dato) => dato === 'A'), null);
+  verificar(lista, [], 'eliminar vacía después');
+}
+
+function casoEliminarUnicoNodo() {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal('A');
+  verificar(lista, ['A'], 'eliminar único después de preparar');
+  assert.equal(lista.eliminar((dato) => dato === 'A'), 'A');
+  verificar(lista, [], 'eliminar único después');
+}
+
+function casoEliminarCabeza() {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal('A');
+  verificar(lista, ['A'], 'eliminar cabeza después de preparar A');
+  lista.agregarAlFinal('B');
+  verificar(lista, ['A', 'B'], 'eliminar cabeza después de preparar B');
+  lista.agregarAlFinal('C');
+  verificar(lista, ['A', 'B', 'C'], 'eliminar cabeza después de preparar C');
+  assert.equal(lista.eliminar((dato) => dato === 'A'), 'A');
+  verificar(lista, ['B', 'C'], 'eliminar cabeza después');
+}
+
+function casoEliminarCola() {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal('A');
+  verificar(lista, ['A'], 'eliminar cola después de preparar A');
+  lista.agregarAlFinal('B');
+  verificar(lista, ['A', 'B'], 'eliminar cola después de preparar B');
+  lista.agregarAlFinal('C');
+  verificar(lista, ['A', 'B', 'C'], 'eliminar cola después de preparar C');
+  assert.equal(lista.eliminar((dato) => dato === 'C'), 'C');
+  verificar(lista, ['A', 'B'], 'eliminar cola después');
+  assert.equal(lista.cola.siguiente, null, 'la nueva cola termina en null');
+}
+
+function casoEliminarInexistente() {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal('A');
+  verificar(lista, ['A'], 'eliminar inexistente después de preparar A');
+  lista.agregarAlFinal('B');
+  verificar(lista, ['A', 'B'], 'eliminar inexistente después de preparar B');
+  const cabezaOriginal = lista.cabeza;
+  const colaOriginal = lista.cola;
+  assert.equal(lista.eliminar((dato) => dato === 'X'), null);
+  verificar(lista, ['A', 'B'], 'eliminar inexistente después');
+  assert.equal(lista.cabeza, cabezaOriginal, 'cabeza intacta al no encontrar dato');
+  assert.equal(lista.cola, colaOriginal, 'cola intacta al no encontrar dato');
+}
+
+function casoInsertarDespuesDeCola() {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal('A');
+  verificar(lista, ['A'], 'insertar después de cola tras preparar A');
+  lista.agregarAlFinal('B');
+  verificar(lista, ['A', 'B'], 'insertar después de cola tras preparar B');
+  assert.equal(lista.insertarDespuesDe((dato) => dato === 'B', 'C'), true);
+  verificar(lista, ['A', 'B', 'C'], 'insertar después de cola');
+  assert.equal(lista.cola.dato, 'C');
+}
+
+function casoBuscarEInsertarIntermedio() {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal('A');
+  verificar(lista, ['A'], 'búsqueda e inserción tras preparar A');
+  lista.agregarAlFinal('C');
+  verificar(lista, ['A', 'C'], 'búsqueda e inserción tras preparar C');
+  assert.equal(lista.buscar((dato) => dato === 'C'), 'C');
+  assert.equal(lista.buscar((dato) => dato === 'X'), null);
+  assert.equal(lista.insertarDespuesDe((dato) => dato === 'A', 'B'), true);
+  verificar(lista, ['A', 'B', 'C'], 'insertar en medio');
+  assert.equal(lista.insertarDespuesDe((dato) => dato === 'X', 'D'), false);
+  verificar(lista, ['A', 'B', 'C'], 'insertar sin coincidencia no cambia lista');
+}
+
+const casosBorde = [
+  ['eliminar en lista vacía', casoEliminarListaVacia],
+  ['eliminar el único nodo', casoEliminarUnicoNodo],
+  ['eliminar la cabeza', casoEliminarCabeza],
+  ['eliminar la cola', casoEliminarCola],
+  ['eliminar un dato inexistente', casoEliminarInexistente],
+  ['insertar después de la cola', casoInsertarDespuesDeCola],
+  ['buscar e insertar después de un nodo intermedio', casoBuscarEInsertarIntermedio],
+];
+
+for (const [descripcion, ejecutar] of casosBorde) {
+  ejecutar();
+  console.log(`✓ ${descripcion}`);
+}

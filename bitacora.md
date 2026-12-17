@@ -75,3 +75,39 @@ después: cabeza ──> [nuevo] ──> [A] ──> [B] ──> [C | ∅] <─�
 - `aArreglo()`: **O(n)** tiempo y **O(n)** espacio para el arreglo resultante.
 - `estaVacia()`: **O(1)** tiempo, consulta `tamanio`.
 - `obtenerTamanio()`: **O(1)** tiempo, consulta `tamanio`.
+
+## Diseño previo: eliminación de nodos
+
+Al borrar un nodo, el nodo anterior (si existe) debe apuntar al siguiente del eliminado. Si se borra la cabeza, se mueve `cabeza`; si se borra la cola, se mueve `cola`. Los diagramas muestran el estado antes y después.
+
+### Eliminar la cabeza
+
+```text
+antes: cabeza ──> [A] ──> [B] ──> [C | ∅] <── cola
+eliminar A
+después: cabeza ─────────> [B] ──> [C | ∅] <── cola
+```
+
+### Eliminar un nodo intermedio
+
+```text
+antes: cabeza ──> [A] ──> [B] ──> [C | ∅] <── cola
+eliminar B
+después: cabeza ──> [A] ─────────> [C | ∅] <── cola
+```
+
+### Eliminar la cola
+
+```text
+antes: cabeza ──> [A] ──> [B] ──> [C | ∅] <── cola
+eliminar C
+después: cabeza ──> [A] ──> [B | ∅] <── cola
+```
+
+En una lista simplemente enlazada, para eliminar la cola hay que recorrer desde `cabeza` guardando el nodo anterior. La referencia `cola` permite encontrar el último nodo, pero ese nodo no tiene una referencia hacia atrás; se necesita el recorrido para identificar su predecesor y convertirlo en la nueva cola. Por eso `eliminar(condicion)` es **O(n)** en el peor caso, tanto si encuentra la cola como si no existe el dato.
+
+## Complejidad de búsqueda e inserción/eliminación intermedia
+
+- `buscar(condicion)`: **O(n)** tiempo en el peor caso y **O(1)** espacio; puede detenerse en la primera coincidencia.
+- `insertarDespuesDe(condicion, dato)`: **O(n)** tiempo para buscar el nodo; insertar una vez encontrado cuesta **O(1)**. Espacio adicional **O(1)**.
+- `eliminar(condicion)`: **O(n)** tiempo en el peor caso para hallar el nodo y su anterior; espacio adicional **O(1)**.
