@@ -8,6 +8,7 @@ Requiere Node.js. Desde esta carpeta, ejecuta:
 
 ```bash
 node pruebas/nodos.js
+node pruebas/lista.js
 ```
 
-El programa enlaza manualmente las atenciones del 02/02, 15/03 y 20/05, las recorre con `while`, calcula el costo total y muestra qué sucede cuando se pierde el primer enlace.
+El primer programa muestra el historial enlazado manualmente, calcula su costo y demuestra qué sucede cuando se pierde un enlace. El segundo comprueba las inserciones al inicio y al final para listas vacías, con un nodo y con varios nodos.
