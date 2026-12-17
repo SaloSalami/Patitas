@@ -174,7 +174,7 @@ class ListaEnlazada {
     }
   }
 
-  // O(n) tiempo y O(n) espacio para los datos devueltos.
+  // O(n) tiempo y O(n) espacio para el arreglo devuelto.
   aArreglo() {
     const datos = [];
     this.recorrer((dato) => datos.push(dato));
@@ -189,6 +189,55 @@ class ListaEnlazada {
   // O(1) tiempo.
   obtenerTamanio() {
     return this.tamanio;
+  }
+
+  tamanioRecursivo() {
+    return this._contarDesde(this.cabeza);
+  }
+
+  _contarDesde(nodo) {
+    if (nodo === null) {
+      return 0;
+    }
+    return 1 + this._contarDesde(nodo.siguiente);
+  }
+
+  costoTotalRecursivo() {
+    return this._sumarCostoDesde(this.cabeza);
+  }
+
+  _sumarCostoDesde(nodo) {
+    if (nodo === null) {
+      return 0;
+    }
+    const costo = typeof nodo.dato?.costo === 'number' ? nodo.dato.costo : 0;
+    return costo + this._sumarCostoDesde(nodo.siguiente);
+  }
+
+  buscarRecursivo(condicion) {
+    return this._buscarDesde(this.cabeza, condicion);
+  }
+
+  _buscarDesde(nodo, condicion) {
+    if (nodo === null) {
+      return null;
+    }
+    if (condicion(nodo.dato)) {
+      return nodo.dato;
+    }
+    return this._buscarDesde(nodo.siguiente, condicion);
+  }
+
+  imprimirAlReves() {
+    this._imprimirAlRevesDesde(this.cabeza);
+  }
+
+  _imprimirAlRevesDesde(nodo) {
+    if (nodo === null) {
+      return;
+    }
+    this._imprimirAlRevesDesde(nodo.siguiente);
+    console.log(nodo.dato);
   }
 }
 

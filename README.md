@@ -4,9 +4,10 @@ Motor de historiales clínicos veterinarios. Integra listas enlazadas, colas con
 
 ## Funcionalidades
 
-- `src/simulacion.js`: simula la mañana de recepción, registra las atenciones al terminar y muestra esperas e historiales actualizados.
+- `src/simulacion.js`: simula la recepción, registra las atenciones al terminar y muestra esperas e historiales actualizados.
 - `src/reporte.js`: informa los historiales clínicos de Lola, Toby y Mía.
-- `src/catalogo.js`: contiene el catálogo y funciones para contar, listar, buscar servicios, construir rutas, calcular paquetes con descuento y filtrar precios por rango.
+- `src/catalogo.js`: contiene el catálogo y funciones recursivas para contar, listar, buscar, construir rutas, calcular paquetes y filtrar precios.
+- `ListaEnlazada`: ofrece recorridos iterativos y versiones recursivas de conteo, suma, búsqueda e impresión inversa. La bitácora compara su costo y documenta el límite de profundidad de llamadas.
 
 ## Ejecutar
 
@@ -17,6 +18,7 @@ node src/catalogo.js
 node pruebas/catalogo.js
 node src/simulacion.js
 node src/reporte.js
+node pruebas/recursividad-lista.js
 ```
 
-El catálogo original tiene 9 servicios. El ejemplo añade Oftalmología y muestra cómo las funciones recursivas incluyen el nuevo nivel sin modificar su código. `pruebas/catalogo.js` verifica búsquedas, rutas, categorías vacías, el paquete de Cirugías ($702.000) y los cinco servicios entre $80.000 y $150.000.
+La prueba recursiva compara los resultados con los historiales de Lola, Toby y Mía y captura el `RangeError` esperado al recorrer recursivamente 100.000 nodos.

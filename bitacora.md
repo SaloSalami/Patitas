@@ -306,3 +306,20 @@ El catálogo original tiene **9 servicios** y **3 niveles** de categorías. Al a
 En **Cirugías**, Esterilización suma $630.000 y Limpieza dental suma $150.000; el total antes del descuento es $780.000. El descuento correcto se aplica una sola vez: $780.000 × 0,9 = **$702.000**.
 
 Si cada llamada recursiva aplica el 10 %, Esterilización devuelve $630.000 × 0,9 = $567.000 y Limpieza dental devuelve $150.000 × 0,9 = $135.000. La categoría Cirugías vuelve a descontar esos subtotales: ($567.000 + $135.000) × 0,9 = **$631.800**, que es incorrecto porque las ramas ya tenían descuento. Por eso la suma recursiva debe ser independiente de la aplicación final del descuento.
+
+## Recursión sobre la lista enlazada
+
+Cada auxiliar recibe un nodo. El caso base es `nodo === null`; cada llamada avanza a `nodo.siguiente`. `imprimirAlReves()` primero llega al final y luego imprime al regresar las llamadas, por eso no necesita una estructura auxiliar explícita.
+
+La prueba comparó las versiones con los historiales de Lola, Toby y Mía. Tamaños, costos y resultados de búsqueda coinciden; la impresión inversa también coincide con la secuencia iterativa invertida.
+
+Al contar recursivamente 100.000 nodos, Node.js produjo `RangeError: Maximum call stack size exceeded`. Aunque el tiempo es O(n), cada nodo agrega un marco a la pila de llamadas: la memoria auxiliar es O(n) y el motor tiene un límite finito de profundidad.
+
+| Operación | Iterativa: tiempo / memoria | Recursiva: tiempo / memoria | Versión oficial |
+| --- | --- | --- | --- |
+| Tamaño | O(n) / O(1) al contar nodos; `obtenerTamanio()` usa contador O(1) / O(1) | O(n) / O(n) | Contador mantenido: O(1), evita recorrer |
+| Suma de costos | O(n) / O(1) con `recorrer` | O(n) / O(n) | Iterativa, evita desbordar la pila |
+| Búsqueda | O(n) / O(1) con `buscar` | O(n) / O(n) | Iterativa, misma búsqueda sin pila de llamadas creciente |
+| Imprimir al revés | O(n) / O(n) con arreglo o pila auxiliar | O(n) / O(n) en la pila de llamadas | Iterativa para historiales largos; la versión recursiva queda como ejercicio para listas pequeñas |
+
+La recursión expresa con claridad la estructura de nodos y facilita imprimir en orden inverso, pero usa O(n) de pila y puede desbordarse. Para historiales de longitud no acotada, el motor usa el contador o recorridos iterativos.
