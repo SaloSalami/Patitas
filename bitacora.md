@@ -125,3 +125,42 @@ Sea **n** la cantidad de atenciones. Para acceder por posición, `k` es el índi
 | Eliminar la primera | O(1), mueve `cabeza` al siguiente nodo | O(n), `shift` desplaza los elementos restantes |
 
 El costo de insertar/eliminar por índice puede variar si ya se tiene una referencia al nodo: localizarlo en la lista cuesta O(n), y reconectar enlaces después de localizarlo cuesta O(1). La tabla compara las operaciones generales solicitadas, incluyendo localizar por posición o condición cuando corresponde.
+
+## Cola FIFO de turnos
+
+Después de encolar a Lola, Toby y Mía, y luego llamar a `desencolar()` una vez:
+
+```text
+antes del desencolado:
+frente ──> [Lola] ──> [Toby] ──> [Mía | ∅] <── final
+
+sale Lola
+
+estado después:
+frente ─────────────> [Toby] ──> [Mía | ∅] <── final
+```
+
+La cola enlazada guarda referencias directas a `frente` y `final`. Encolar enlaza el nuevo nodo desde `final`; desencolar mueve `frente` al siguiente. Si se extrae el último nodo, ambas referencias quedan en `null`.
+
+### Complejidad por operación
+
+| Operación | Cola enlazada con nodos | Arreglo con `push`/`shift` |
+| --- | --- | --- |
+| Encolar | O(1), enlaza desde `final` | O(1) amortizado, `push` agrega al final |
+| Desencolar | O(1), mueve `frente` | O(n), `shift` desplaza los demás elementos |
+| Ver frente | O(1), consulta `frente` | O(1), consulta `[0]` |
+| Está vacía | O(1), consulta `frente` | O(1), consulta `length` |
+| Tamaño | O(1), consulta contador | O(1), consulta `length` |
+
+### Medición de 100.000 turnos
+
+Medición de una ejecución de `node pruebas/cola.js` en Node.js 26.14.0. Los tiempos dependen del equipo y pueden variar.
+
+| Implementación y operación | Tiempo observado |
+| --- | ---: |
+| Cola enlazada: encolar 100.000 | 15,107 ms |
+| Cola enlazada: desencolar 100.000 | 4,970 ms |
+| Arreglo: `push` 100.000 | 5,422 ms |
+| Arreglo: `shift` 100.000 | 15.216 ms |
+
+El arreglo encoló más rápido en esta medición, pero desencolar con `shift` tardó mucho más: en cada extracción mueve los elementos restantes. Vaciar n elementos con `shift` acumula O(n²) movimientos; la cola enlazada realiza n operaciones O(1), para O(n) en total. `push` es amortizado O(1), pero no convierte al arreglo en una buena cola FIFO cuando se usa `shift`.
