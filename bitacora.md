@@ -164,3 +164,36 @@ Medición de una ejecución de `node pruebas/cola.js` en Node.js 26.14.0. Los ti
 | Arreglo: `shift` 100.000 | 15.216 ms |
 
 El arreglo encoló más rápido en esta medición, pero desencolar con `shift` tardó mucho más: en cada extracción mueve los elementos restantes. Vaciar n elementos con `shift` acumula O(n²) movimientos; la cola enlazada realiza n operaciones O(1), para O(n) en total. `push` es amortizado O(1), pero no convierte al arreglo en una buena cola FIFO cuando se usa `shift`.
+
+## Simulación de recepción con prioridad
+
+Cálculo manual previo, con el tiempo expresado desde las 8:00. Cada atención ocupa el consultorio durante 20 minutos. Una atención en curso no se interrumpe; al quedar libre el consultorio, se elige primero una urgencia que ya haya llegado. En cada fila, la espera es hora de atención menos hora de llegada.
+
+| Hora | Llegada | Evento / atención | Fin de atención |
+| --- | --- | --- | --- |
+| 8:00 | Toby, General | Toby inicia de inmediato | 8:20 |
+| 8:05 | Max, General | Max espera en generales | — |
+| 8:10 | Luna, Urgencia | Luna espera en urgencias | — |
+| 8:20 | Simón, General | Toby termina; se elige Luna por prioridad | 8:40 |
+| 8:25 | Kira, Urgencia | Kira espera detrás de Luna | — |
+| 8:40 | Nala, General | Luna termina; se elige Kira por prioridad | 9:00 |
+| 9:00 | Rocky, Urgencia | Kira termina; Rocky acaba de llegar y se elige primero | 9:20 |
+| 9:20 | — | Rocky termina; se elige Max, primero en generales | 9:40 |
+| 9:40 | — | Max termina; se elige Simón | 10:00 |
+| 10:00 | — | Simón termina; se elige Nala | 10:20 |
+
+Orden manual de atención: **Toby, Luna, Kira, Rocky, Max, Simón, Nala**.
+
+| Mascota | Tipo | Llegada | Inicio | Espera |
+| --- | --- | --- | --- | ---: |
+| Toby | General | 8:00 | 8:00 | 0 min |
+| Luna | Urgencia | 8:10 | 8:20 | 10 min |
+| Kira | Urgencia | 8:25 | 8:40 | 15 min |
+| Rocky | Urgencia | 9:00 | 9:00 | 0 min |
+| Max | General | 8:05 | 9:20 | 75 min |
+| Simón | General | 8:20 | 9:40 | 80 min |
+| Nala | General | 8:40 | 10:00 | 80 min |
+
+Promedio de espera de urgencias: (10 + 15 + 0) / 3 = **8,33 min**. Promedio de espera de generales: (0 + 75 + 80 + 80) / 4 = **58,75 min**.
+
+La simulación del programa coincide con este cálculo manual: mismo orden, mismas horas de inicio y mismos promedios. No se detectó discrepancia, así que no fue necesaria una corrección.
